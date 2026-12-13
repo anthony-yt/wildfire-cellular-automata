@@ -199,8 +199,13 @@ def simular_replica(
     parametros: ParametrosEntrada,
     escenario: EscenarioCalibracion,
     semilla: int,
+    *,
+    retornar_llegadas: bool = False,
 ) -> np.ndarray:
-    """Ejecuta una corrida del autómata celular bajo semilla controlada y retorna la máscara quemada."""
+    """Retorna la máscara quemada o el primer paso de ignición por celda.
+
+    Al pedir llegadas, 0 identifica el foco inicial y -1 una celda inalcanzada.
+    """
     params = normalizar_parametros(parametros, modo=escenario.modo)
     pasos_quema = int(round(params["pasos_para_quemarse"]))
 
@@ -240,6 +245,11 @@ def simular_replica(
             matriz_p_nominal=matriz_escalada,
         )
 
+    llegadas = None
+    if retornar_llegadas:
+        llegadas = np.full(grid.estado.shape, -1, dtype=np.int32)
+        llegadas[grid.estado == QUEMANDOSE] = 0
+
     n_viento = len(escenario.serie_viento)
     for paso in range(escenario.pasos_simulacion):
         if n_viento > 0:
@@ -259,6 +269,12 @@ def simular_replica(
             as_slope=params["as_slope"],
         )
 
+        if llegadas is not None:
+            nuevas_igniciones = (llegadas == -1) & (grid.estado == QUEMANDOSE)
+            llegadas[nuevas_igniciones] = paso + 1
+
+    if llegadas is not None:
+        return llegadas
     return (grid.estado == QUEMADA) | (grid.estado == QUEMANDOSE)
 
 
