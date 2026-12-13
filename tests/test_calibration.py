@@ -64,11 +64,11 @@ def test_parametros_verdaderos_superan_a_parametros_extremos_en_modo_base():
         "as_slope": 0.0,
     }
 
-    iou_optimo = evaluar(params_optimos, escenario=escenario)
+    resultado_optimo = evaluar_detallado(params_optimos, escenario=escenario)
     iou_bajo = evaluar(params_bajos, escenario=escenario)
 
-    assert iou_optimo > 0.65
-    assert iou_optimo > iou_bajo
+    assert resultado_optimo["iou_consenso"] == pytest.approx(1.0)
+    assert resultado_optimo["iou_medio"] > iou_bajo
 
 
 def test_compatibilidad_con_formulacion_propagator():
