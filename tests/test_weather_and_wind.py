@@ -8,6 +8,8 @@ from src.data.weather_client import (
     WeatherClient,
 )
 from src.model.wind_influence import (
+    DEFAULT_C1,
+    DEFAULT_C2,
     calculate_wind_direction_spread,
     calculate_wind_factor,
     get_moore_wind_factors,
@@ -46,6 +48,7 @@ class TestWeatherAndWind(unittest.TestCase):
         self.assertGreater(f_north, 1.0)
         self.assertLess(f_south, 1.0)
         self.assertGreater(f_north, f_south)
+        self.assertAlmostEqual(f_south, math.exp(speed * (DEFAULT_C1 - 2 * DEFAULT_C2)))
 
     def test_zero_wind(self):
         factors = get_moore_wind_factors(speed_ms=0.0, wind_deg=180.0)

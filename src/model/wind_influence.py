@@ -45,7 +45,7 @@ def calculate_wind_factor(
     """Calcula el factor multiplicador de viento f_w para una celda vecina individual.
 
     Formulación estándar de Alexandridis et al.:
-        f_w = exp(c1 * V + c2 * (cos(theta_vecino - theta_avance) - 1))
+        f_w = exp(V * (c1 + c2 * (cos(theta_vecino - theta_avance) - 1)))
 
     Args:
         speed_ms: Velocidad del viento en m/s.
@@ -62,7 +62,7 @@ def calculate_wind_factor(
 
     delta_theta_rad = math.radians(theta_neighbor - theta_fire_spread)
     cos_proj = math.cos(delta_theta_rad)
-    exponent = c1 * speed_ms + c2 * (cos_proj - 1.0)
+    exponent = speed_ms * (c1 + c2 * (cos_proj - 1.0))
     return float(math.exp(exponent))
 
 
