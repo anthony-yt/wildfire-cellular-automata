@@ -37,7 +37,7 @@ Hay de los dos tipos.
 
 1. El baseline parte de `prob_ignicion_base` = 0.30, un valor propio sin fuente, no de un valor de la literatura.
 2. Las pérdidas no se calcularon con la misma función:
-   - **Notebook de Gael:** 1 − IoU medio, sin penalización de área (`funcion_objetivo` con `peso_penalizacion_area` = 0). Las cifras 0.9928 (fórmula base) y 0.9931 (PROPAGATOR) se obtuvieron además antes de la corrección del viento del commit `ce0e219`.
+   - **Notebook de Gael:** 1 − IoU medio, sin penalización de área (`funcion_objetivo` con `peso_penalizacion_area` = 0). Ejecutado con el código actual, que incluye la corrección del viento del commit `ce0e219`, el notebook da 0.992251 en la fórmula base y 0.993136 en PROPAGATOR (celda 10). La versión anterior a esa corrección daba 0.9928 en la fórmula base; la de PROPAGATOR no cambia.
    - **Calibración:** 1 − IoU + 0.05 × error relativo de área.
 
    No se deben comparar entre sí. Las cifras del baseline comparables con la calibración son las de `resultados_base_madre_de_dios.md`.
