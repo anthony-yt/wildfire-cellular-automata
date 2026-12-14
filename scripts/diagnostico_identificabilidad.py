@@ -1,3 +1,5 @@
+"""Diagnóstico de identificabilidad de los parámetros de la fórmula base."""
+
 import argparse
 import json
 from pathlib import Path

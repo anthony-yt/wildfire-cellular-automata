@@ -55,7 +55,7 @@ Proviene de `scripts/diagnostico_identificabilidad.py`. Usa 96 pasos horarios y 
 - El IoU ya castiga la sobrequema. Con λ = 0 y con λ = 0.05, el óptimo del barrido es el mismo: p = 0.1205.
 - Se mantiene λ = 0.05 por dos razones. Fue fijado antes de las corridas (`Diseno_de_Calibracion.md`, sección 3). Y como el error se promedia por réplica, castiga a las réplicas que explotan cerca de la transición de fase.
 - **En la práctica, el término de área funciona como la "penalización por área excesiva" que pide el Sprint.** Cuando el modelo quema de menos, el error relativo no pasa de 1, así que suma como mucho 0.05 a la pérdida. Cuando quema de más, no tiene tope: el baseline tiene un error de 116.5, que suma 5.8 a la pérdida.
-- Con el viento corregido, la pérdida del baseline con λ = 0 es 0.9923. El 0.9928 del notebook de Gael se calculó con la fórmula del viento anterior.
+- Con el viento corregido, la pérdida del baseline con λ = 0 es 0.9923, la misma que da ahora la celda 10 del notebook de Gael (0.992251). Antes de corregir el viento, ese notebook daba 0.9928.
 
 ### 2.2 ¿Cuántos parámetros se pueden identificar?
 
