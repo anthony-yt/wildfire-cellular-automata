@@ -72,7 +72,9 @@ python src/data/weather_client.py --lat -12.5933 --lon -69.1891 --start-date 202
 
 El autómata implementa la formulación estándar de anisotropía por viento (Alexandridis et al., 2008 / Rothermel) modulando la probabilidad de ignición en la vecindad de Moore de 8 celdas:
 
-$$f_w = \exp\left(c_1 \cdot V + c_2 \cdot (\cos(\theta_{\text{vecino}} - \theta_{\text{fuego}}) - 1)\right)$$
+$$f_w = \exp\left(V \cdot \left(c_1 + c_2 \cdot (\cos(\theta_{\text{vecino}} - \theta_{\text{fuego}}) - 1)\right)\right)$$
+
+Con viento en calma ($V \le 0$), $f_w = 1$.
 
 * **Módulos clave:**
   * `src/model/wind_influence.py`: Mapeo de ángulos de vecinos y clase `WindField` dinámica.
@@ -82,7 +84,7 @@ $$f_w = \exp\left(c_1 \cdot V + c_2 \cdot (\cos(\theta_{\text{vecino}} - \theta_
 
 ## Pruebas y Notebooks
 
-### Pruebas Unitarias Automatizadas (48 pruebas)
+### Pruebas Unitarias Automatizadas (108 pruebas)
 ```bash
 pytest
 ```
